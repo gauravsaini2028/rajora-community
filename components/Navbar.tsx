@@ -1,17 +1,13 @@
 export default function Navbar() {
   return (
-    <nav className="bg-blue-600 text-white shadow-md">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-        <h1 className="text-2xl font-bold">
-          Rajora AI
-        </h1>
+    <nav className="sticky top-0 flex items-center justify-between bg-blue-600 px-8 py-4 text-white shadow-lg">
+      <h1 className="text-2xl font-bold">RAJORA</h1>
 
-        <ul className="flex gap-6">
-          <li className="cursor-pointer hover:text-gray-200">Home</li>
-          <li className="cursor-pointer hover:text-gray-200">Community</li>
-          <li className="cursor-pointer hover:text-gray-200">Projects</li>
-          <li className="cursor-pointer hover:text-gray-200">Profile</li>
-        </ul>
+      <div className="flex gap-6">
+        <a href="/community">Home</a>
+        <a href="/create-post">Create Post</a>
+        <a href="/profile">Profile</a>
+        <a href="/login">Logout</a>
       </div>
     </nav>
   );
