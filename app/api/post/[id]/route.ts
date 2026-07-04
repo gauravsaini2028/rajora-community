@@ -83,19 +83,33 @@ export async function DELETE(
   try {
     const { id } = await params;
 
+    // Delete all comments of this post
+    await prisma.comment.deleteMany({
+      where: {
+        postId: id,
+      },
+    });
+
+    // Delete all likes of this post
+    await prisma.like.deleteMany({
+      where: {
+        postId: id,
+      },
+    });
+
+    // Delete post
     await prisma.post.delete({
       where: {
         id,
       },
     });
 
-    return NextResponse.json(
-      {
-        message: "Post deleted successfully",
-      },
-      { status: 200 }
-    );
+    return NextResponse.json({
+      message: "Post deleted successfully",
+    });
   } catch (error: any) {
+    console.log(error);
+
     return NextResponse.json(
       {
         message: error.message,

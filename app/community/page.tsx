@@ -41,6 +41,7 @@ export default function CommunityPage() {
 
   const [userId, setUserId] = useState("");
   const [userName, setUserName] = useState("");
+  const [search, setSearch] = useState("");
 
   // Edit Post
   const [editingId, setEditingId] = useState("");
@@ -55,6 +56,8 @@ export default function CommunityPage() {
   // Edit Comment
   const [editingCommentId, setEditingCommentId] = useState("");
   const [editComment, setEditComment] = useState("");
+  // Search
+  
 
   useEffect(() => {
     const id = localStorage.getItem("userId");
@@ -81,7 +84,10 @@ export default function CommunityPage() {
       console.error(error);
     }
   };
-
+   const filteredPosts = posts.filter((post) =>
+  post.title.toLowerCase().includes(search.toLowerCase()) ||
+  post.content.toLowerCase().includes(search.toLowerCase())
+  );
   const handlePost = async () => {
     const userId = localStorage.getItem("userId");
 
@@ -408,10 +414,20 @@ export default function CommunityPage() {
             )}
 
             {/* Recent Posts */}
+            <div className="mt-8 mb-6">
+            <input
+             type="text"
+             placeholder="🔍 Search posts..."
+             value={search}
+             onChange={(e) => setSearch(e.target.value)}
+             className="w-full rounded-xl border border-gray-300 p-3 focus:border-blue-500 focus:outline-none"
+            />
+             </div>
+             
             <div className="mt-6">
               <h2 className="mb-4 text-2xl font-bold">Recent Posts</h2>
 
-              {posts.length === 0 ? (
+              {filteredPosts.length === 0 ? (
                 <div className="rounded-xl bg-white p-8 text-center shadow-md">
                   <h2 className="text-xl font-bold">No Posts Yet 😔</h2>
                   <p className="mt-2 text-gray-500">
@@ -419,7 +435,7 @@ export default function CommunityPage() {
                   </p>
                 </div>
               ) : (
-                posts.map((post) => (
+                filteredPosts.map((post) => (
                   <div
                     key={post.id}
                     className="mb-6 rounded-xl bg-white p-6 shadow-md"
@@ -479,10 +495,9 @@ export default function CommunityPage() {
                             </button>
 
                             <button
-                              onClick={() => setDeleteCommentId(c.id)}
-                              className="mt-2 rounded-md bg-red-100 px-3 py-1 text-sm font-medium text-red-700 hover:bg-red-200"
+                             onClick={() => handleDeleteComment(c.id)}
+                             className="mt-2 rounded-md bg-red-100 px-3 py-1 text-sm font-medium text-red-700 hover:bg-red-200"
                             >
-                              🗑 Delete
                             </button>
                           </>
                         )}
@@ -514,9 +529,12 @@ export default function CommunityPage() {
                           </button>
 
                           <button
-                            onClick={() => handleDelete(post.id)}
+                            onClick={() => { if (confirm("Are you sure you want to delete this post?")) {
+                            handleDelete(post.id);
+                            }
+                            }}
                             className="text-red-600 hover:underline"
-                          >
+                             >
                             🗑 Delete
                           </button>
                         </>
